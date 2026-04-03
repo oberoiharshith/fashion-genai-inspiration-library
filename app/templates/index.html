@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fashion Inspiration Library</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Fashion Inspiration Library</h1>
+      <p>Upload fashion inspiration images, extract structured garment metadata, search across AI and designer annotations, and reuse looks more easily.</p>
+    </div>
+    <form action="/upload" method="post" enctype="multipart/form-data" class="upload-card">
+      <label for="file">Upload fashion image</label>
+      <input id="file" type="file" name="file" accept="image/*" required />
+      <button type="submit">Upload + classify</button>
+      <small>Uses free local BLIP + CLIP models for image understanding. Falls back to a deterministic heuristic baseline if model weights are unavailable.</small>
+    </form>
+  </header>
+
+  <main class="layout">
+    <aside class="filters-panel">
+      <h2>Search + Filters</h2>
+      <input id="q" placeholder="Search descriptions like embroidered neckline or artisan market" />
+      <input id="annotation" placeholder="Search designer tags or notes" />
+      <div id="filters"></div>
+      <button id="apply-filters">Apply filters</button>
+      <button id="reset-filters" class="secondary">Reset</button>
+    </aside>
+
+    <section>
+      <div class="results-header">
+        <h2>Image Library</h2>
+        <span id="result-count"></span>
+      </div>
+      <div id="grid" class="grid"></div>
+    </section>
+  </main>
+
+  <script>
+    window.__INITIAL_IMAGES__ = {{ images | tojson }};
+    window.__INITIAL_FILTERS__ = {{ filters | tojson }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
