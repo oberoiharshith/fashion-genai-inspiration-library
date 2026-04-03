@@ -1,0 +1,15 @@
+{
+  "n_images": 51,
+  "per_attribute_accuracy": {
+    "garment_type": 0.0,
+    "style": 0.196,
+    "material": 0.098,
+    "occasion": 0.216,
+    "location_context": 1.0
+  },
+  "notes": {
+    "performs_well": "Location is stable in this dataset because labels are normalized to Unknown when the image itself does not provide reliable place evidence. Broad style buckets also work better than fine-grained garment parsing.",
+    "struggles": "Exact multi-label garment type and material are the weakest fields. The lightweight baseline often captures the vibe of a look but misses the full garment set or fabric cues.",
+    "next_steps": "Use a fashion-tuned vision encoder, add a confidence-calibrated parser, and expand the labels to support primary and secondary garments instead of forcing exact-set matches."
+  }
+}
