@@ -1,3 +1,7 @@
+## Quick start
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+
 # Fashion Garment Classification & Inspiration Web App
 
 A lightweight full-stack web app that helps fashion designers upload inspiration images, automatically extract garment metadata using AI, search and filter across structured attributes, and add their own annotations.
